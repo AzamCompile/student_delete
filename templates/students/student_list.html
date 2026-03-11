@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Studentlar ro'yxati</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI", sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            background:white;
+            padding:40px;
+            width:500px;
+            border-radius:12px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        .add-btn{
+            display:block;
+            text-decoration:none;
+            background:#667eea;
+            color:white;
+            padding:10px;
+            text-align:center;
+            border-radius:8px;
+            margin-bottom:20px;
+            transition:0.3s;
+        }
+
+        .add-btn:hover{
+            background:#5563d6;
+        }
+
+        ul{
+            list-style:none;
+        }
+
+        li{
+            background:#f5f7ff;
+            padding:12px;
+            margin-bottom:10px;
+            border-radius:8px;
+            display:flex;
+            justify-content:space-between;
+            font-size:15px;
+            transition:0.3s;
+        }
+
+        li:hover{
+            background:#e8ecff;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Studentlar ro'yxati</h2>
+
+<a href="/students/add/" class="add-btn">+ Student qo'shish</a>
+
+<ul>
+    {% for student in students %}
+        <li>
+            <span><b>{{ student.name }}</b></span>
+            <span>{{ student.age }} yosh</span>
+            <span>{{ student.course }}</span>
+        </li>
+    {% endfor %}
+</ul>
+
+</div>
+
+</body>
+</html>
